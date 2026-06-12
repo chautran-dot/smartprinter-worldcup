@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Free World Cup 2026 PDF — Smart Printer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .phone-frame {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: linear-gradient(160deg, #0a1f6e 0%, #1044b8 35%, #1d6fe0 60%, #5aaaf5 80%, #b8d9fb 100%);
+    overflow: hidden;
+  }
+
+  .hero-stadium-lines {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 48%,
+        rgba(255,255,255,0.12) 48%,
+        rgba(255,255,255,0.12) 52%
+      ),
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.08) 100%);
+  }
+
+  .hero-arc {
+    position: absolute;
+    bottom: -40px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 200px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    pointer-events: none;
+  }
+
+  .confetti-layer {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    opacity: 0.85;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(360px) rotate(360deg); opacity: 0; }
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: absolute;
+    color: #FFD700;
+    font-size: 18px;
+    animation: sparkle-pulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes sparkle-pulse {
+    from { opacity: 0.4; transform: scale(0.8); }
+    to   { opacity: 1;   transform: scale(1.2); }
+  }
+
+  /* Hero objects */
+  .hero-objects {
+    position: absolute;
+    bottom: 20px; left: 0; right: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .emoji-ball {
+    font-size: 72px;
+    line-height: 1;
+    margin-right: -8px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    animation: float-ball 3s ease-in-out infinite;
+  }
+  @keyframes float-ball {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .printer-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .emoji-printer {
+    font-size: 80px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+  }
+
+  .pdf-out {
+    position: absolute;
+    bottom: -2px;
+    width: 64px;
+    height: 48px;
+    background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+    border-radius: 3px;
+    border: 1.5px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    animation: slide-out 0.8s ease-out 0.5s both;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  @keyframes slide-out {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .pdf-stripe {
+    width: 42px; height: 4px; border-radius: 2px;
+  }
+
+  .emoji-trophy {
+    font-size: 72px;
+    line-height: 1;
+    margin-left: -8px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    animation: float-trophy 3.5s ease-in-out infinite;
+  }
+  @keyframes float-trophy {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+  }
+
+  /* ── WAVE DIVIDER ── */
+  .wave {
+    display: block;
+    width: 100%;
+    height: 40px;
+    background: #ffffff;
+    position: relative;
+    margin-top: -2px;
+  }
+  .wave svg { display: block; width: 100%; height: 40px; }
+
+  /* ── BODY ── */
+  .body-section {
+    padding: 0 20px 32px;
+    background: #ffffff;
+  }
+
+  .headline {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0d1f2d;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+
+  .headline em {
+    font-style: normal;
+    color: #1044b8;
+  }
+
+  .subline {
+    font-size: 15px;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  /* ── PDF PREVIEW CARD ── */
+  .pdf-preview-card {
+    background: linear-gradient(135deg, #06154a 0%, #0d3399 50%, #1d6fe0 100%);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pdf-preview-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .pdf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .pdf-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .pdf-card-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+  }
+
+  .pdf-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pdf-feat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  .feat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #5aaaf5;
+    flex-shrink: 0;
+  }
+
+  /* ── STEPS ── */
+  .steps-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .step-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    position: relative;
+  }
+
+  .step-icon-wrap.active {
+    background: #e8f0fe;
+    border: 2px solid #1d6fe0;
+  }
+
+  .step-icon-wrap.inactive {
+    background: #f3f4f6;
+    border: 2px solid #e5e7eb;
+  }
+
+  .step-num {
+    position: absolute;
+    top: -6px; right: -6px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff;
+  }
+
+  .step-num.s1 { background: #1d6fe0; color: #fff; }
+  .step-num.s2 { background: #d1d5db; color: #6b7280; }
+
+  .step-text {
+    font-size: 10px;
+    font-weight: 600;
+    color: #374151;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 64px;
+  }
+
+  .step-text.dim { color: #9ca3af; }
+
+  .step-arrow {
+    font-size: 16px;
+    color: #d1d5db;
+    padding: 0 1px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA BUTTON ── */
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #1044b8 0%, #1d6fe0 100%);
+    border: none;
+    border-radius: 18px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    box-shadow: 0 8px 24px rgba(29,111,224,0.4), 0 2px 6px rgba(29,111,224,0.2);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+    border-radius: inherit;
+  }
+
+  .cta-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 12px rgba(29,111,224,0.3);
+  }
+
+  .cta-icon { font-size: 22px; }
+
+  .cta-texts { display: flex; flex-direction: column; align-items: flex-start; }
+  .cta-main { font-size: 16px; font-weight: 800; line-height: 1.2; }
+  .cta-sub  { font-size: 12px; font-weight: 500; opacity: 0.88; }
+
+  /* ── PDF UNLOCK BUTTON (hidden initially) ── */
+  .pdf-unlock-btn {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .pdf-unlock-btn.visible { display: flex; }
+
+  .pdf-unlock-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #1e4fc2 0%, #2d6aff 100%);
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(30,100,220,0.4);
+    transition: transform 0.15s;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 8px 24px rgba(29,111,224,0.4); }
+    50%       { box-shadow: 0 8px 32px rgba(29,111,224,0.65); }
+  }
+
+  .pdf-unlock-link:active { transform: scale(0.97); }
+
+  .unlock-note {
+    font-size: 12px;
+    color: #9ca3af;
+    text-align: center;
+  }
+
+  /* ── VERIFY SECTION ── */
+  .verify-wrap {
+    margin-top: 14px;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 14px;
+    text-align: center;
+  }
+
+  .verify-text {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+
+  .verify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1.5px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .verify-btn:active { background: #f9fafb; }
+
+  /* ── TRUST LINE ── */
+  .trust-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 500;
+  }
+
+  .trust-dot { color: #d1d5db; }
+
+  /* ── SUCCESS STATE ── */
+  .success-toast {
+    display: none;
+    background: #e8f0fe;
+    border: 1.5px solid #1d6fe0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    flex-direction: column;
+    gap: 4px;
+    animation: slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .success-toast.show { display: flex; }
+
+  @keyframes slide-in {
+    from { transform: translateY(-12px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  .toast-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #06154a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .toast-sub {
+    font-size: 12px;
+    color: #1044b8;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 16px 20px 32px;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  .footer-links a {
+    color: #9ca3af;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .footer-divider { color: #d1d5db; }
+
+  /* ── LIMITED TAG ── */
+  .limited-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff4e5;
+    border: 1px solid #f59e0b;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #b45309;
+    margin-bottom: 14px;
+  }
+
+  .blink { animation: blink 1.2s step-end infinite; }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="phone-frame">
+
+  <!-- HERO -->
+  <div class="hero">
+
+    <!-- Confetti -->
+    <div class="confetti-layer" id="confettiLayer"></div>
+
+    <!-- Sparkles -->
+    <span class="sparkle" style="top:12%; left:10%; animation-delay:0s;">✦</span>
+    <span class="sparkle" style="top:8%;  left:75%; animation-delay:0.6s; font-size:12px;">✦</span>
+    <span class="sparkle" style="top:22%; left:88%; animation-delay:1.1s;">✦</span>
+    <span class="sparkle" style="top:18%; left:5%;  animation-delay:0.3s; font-size:12px;">✦</span>
+
+    <!-- Stadium arc -->
+    <div class="hero-arc"></div>
+    <div class="hero-stadium-lines"></div>
+
+    <!-- Objects row -->
+    <div class="hero-objects">
+      <div class="emoji-ball">⚽</div>
+      <div class="printer-wrap">
+        <div class="emoji-printer">🖨️</div>
+        <div class="pdf-out">
+          <div class="pdf-stripe" style="background:#e63946;"></div>
+          <div class="pdf-stripe" style="background:#2e9e50;"></div>
+          <div class="pdf-stripe" style="background:#2563eb;"></div>
+          <div class="pdf-stripe" style="background:#f59e0b;"></div>
+          <div class="pdf-stripe" style="background:#9333ea;"></div>
+        </div>
+      </div>
+      <div class="emoji-trophy">🏆</div>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave">
+    <svg viewBox="0 0 430 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 L0,20 Q107,0 215,20 Q322,40 430,20 L430,40 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-section">
+
+    <!-- Limited badge -->
+    <div style="text-align:center;">
+      <div class="limited-tag">
+        <span class="blink">●</span> World Cup 2026 — Limited Offer
+      </div>
+    </div>
+
+    <h1 class="headline">Get Your <em>Free</em><br>World Cup PDF Pack</h1>
+    <p class="subline">Download Smart Printer and unlock your<br>exclusive 2026 FIFA World Cup guide — free.</p>
+
+    <!-- PDF Preview Card -->
+    <div class="pdf-preview-card">
+      <div class="pdf-badge">📄 FREE PDF PACK</div>
+      <div class="pdf-card-title">World Cup 2026 — Complete Guide</div>
+      <div class="pdf-card-sub">Bracket · Fixtures · Group Stage · Teams</div>
+      <div class="pdf-features">
+        <div class="pdf-feat"><div class="feat-dot"></div>Full Match Schedule</div>
+        <div class="pdf-feat"><div class="feat-dot"></div>48 Teams Listed</div>
+        <div class="pdf-feat"><div class="feat-dot"></div>Group Stage Bracket</div>
+        <div class="pdf-feat"><div class="feat-dot"></div>Print-ready Format</div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-label">How to claim</div>
+    <div class="steps" id="stepsRow">
+      <div class="step">
+        <div class="step-icon-wrap active" id="step1icon">
+          <span style="font-size:22px;">📱</span>
+          <div class="step-num s1" id="step1num">1</div>
+        </div>
+        <div class="step-text" id="step1text">Download<br>Smart Printer</div>
+      </div>
+      <div class="step-arrow">›</div>
+      <div class="step">
+        <div class="step-icon-wrap inactive" id="step2icon">
+          <span style="font-size:22px;">↩️</span>
+          <div class="step-num s2" id="step2num">2</div>
+        </div>
+        <div class="step-text dim" id="step2text">Return to<br>this page</div>
+      </div>
+      <div class="step-arrow">›</div>
+      <div class="step">
+        <div class="step-icon-wrap inactive" id="step3icon">
+          <span style="font-size:22px;">📥</span>
+          <div class="step-num s2" id="step3num">3</div>
+        </div>
+        <div class="step-text dim" id="step3text">Get your<br>free PDF</div>
+      </div>
+    </div>
+
+    <!-- Success toast -->
+    <div class="success-toast" id="successToast">
+      <div class="toast-title">✅ App downloaded — nice!</div>
+      <div class="toast-sub">Tap below to get your free World Cup PDF 🏆</div>
+    </div>
+
+    <!-- CTA: Download App -->
+    <a class="cta-btn" id="downloadBtn" href="https://smartprinter.onelink.me/rIAY/tiktokofficial" target="_blank" rel="noopener">
+      <span class="cta-icon">📲</span>
+      <div class="cta-texts">
+        <div class="cta-main">Download Smart Printer</div>
+        <div class="cta-sub">Free · Available on App Store</div>
+      </div>
+    </a>
+
+    <!-- PDF Unlock Button (shows after download tap) -->
+    <div class="pdf-unlock-btn" id="pdfUnlockWrap">
+      <a class="pdf-unlock-link" href="https://drive.google.com/drive/folders/1-yKtx4pbbZIFiihbCPlBGzc_t48fI8ep?usp=sharing" target="_blank" rel="noopener">
+        🏆 &nbsp;Download Free PDF Now
+      </a>
+      <div class="unlock-note">Your World Cup 2026 PDF Pack is ready</div>
+    </div>
+
+    <!-- Verify section -->
+    <div class="verify-wrap" id="verifyWrap">
+      <div class="verify-text">Already downloaded Smart Printer?</div>
+      <button class="verify-btn" id="verifyBtn" onclick="unlockPDF()">
+        ✔️ &nbsp;I've downloaded the app
+      </button>
+    </div>
+
+    <!-- Trust -->
+    <div class="trust-line">
+      <div class="trust-item">🔒 Safe & Free</div>
+      <div class="trust-dot">·</div>
+      <div class="trust-item">⭐ 4.8 App Store</div>
+      <div class="trust-dot">·</div>
+      <div class="trust-item">📄 PDF Instant</div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#">Terms</a>
+      <span class="footer-divider">|</span>
+      <a href="#">Privacy</a>
+      <span class="footer-divider">|</span>
+      <a href="#">Support</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* Confetti */
+  const colors = ['#FFD700','#FF4444','#4ECB71','#2D6AFF','#FF8C00','#E040FB','#00BCD4'];
+  const container = document.getElementById('confettiLayer');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const color = colors[i % colors.length];
+    const shapes = ['2px','50%','0'];
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${6+Math.random()*8}px;
+      height: ${6+Math.random()*8}px;
+      background: ${color};
+      border-radius: ${shapes[Math.floor(Math.random()*shapes.length)]};
+      animation-duration: ${2.5+Math.random()*3}s;
+      animation-delay: ${-Math.random()*5}s;
+    `;
+    container.appendChild(p);
+  }
+
+  /* Unlock PDF flow */
+  let unlocked = false;
+
+  document.getElementById('downloadBtn').addEventListener('click', function() {
+    setTimeout(unlockPDF, 1800);
+  });
+
+  function unlockPDF() {
+    if (unlocked) return;
+    unlocked = true;
+
+    document.getElementById('successToast').classList.add('show');
+    document.getElementById('pdfUnlockWrap').classList.add('visible');
+    document.getElementById('verifyWrap').style.display = 'none';
+
+    ['step2icon','step3icon'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('inactive');
+      el.classList.add('active');
+    });
+
+    ['step2num','step3num'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('s2');
+      el.classList.add('s1');
+    });
+
+    ['step2text','step3text'].forEach(id => {
+      document.getElementById(id).classList.remove('dim');
+    });
+
+    document.getElementById('successToast').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>
